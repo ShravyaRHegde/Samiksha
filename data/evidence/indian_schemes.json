@@ -1,0 +1,97 @@
+[
+  {
+    "domain": "indian_public_welfare",
+    "scheme_name": "PM-KISAN",
+    "title": "PM-KISAN Financial Benefit & Installment Structure",
+    "source_url": "https://pmkisan.gov.in/",
+    "doc_reference": "PM-KISAN Operational Guidelines",
+    "publication_date": "2019-02-01",
+    "effective_date": "2018-12-01",
+    "is_official": true,
+    "passage_text": "Under the Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) scheme, eligible landholding farmer families receive Rs. 6,000 per year in three equal installments of Rs. 2,000 each every four months through Direct Benefit Transfer (DBT). A family is defined as husband, wife, and minor children.",
+    "metadata_json": {
+      "verified_on": "2026-12-25",
+      "source_portal": "pmkisan.gov.in",
+      "key_amounts_inr": [6000, 2000],
+      "installment_count": 3
+    }
+  },
+  {
+    "domain": "indian_public_welfare",
+    "scheme_name": "PM-KISAN",
+    "title": "PM-KISAN General Eligibility",
+    "source_url": "https://pmkisan.gov.in/",
+    "doc_reference": "PM-KISAN Eligibility Criteria",
+    "publication_date": "2019-02-01",
+    "effective_date": "2018-12-01",
+    "is_official": true,
+    "passage_text": "All landholding farmer families who own cultivable land as per the land records of the respective State or Union Territory are eligible for PM-KISAN unless covered by an official exclusion category. Both women and men farmers holding cultivable land are eligible on equal terms.",
+    "metadata_json": {
+      "verified_on": "2026-12-25",
+      "source_portal": "pmkisan.gov.in"
+    }
+  },
+  {
+    "domain": "indian_public_welfare",
+    "scheme_name": "PM-KISAN",
+    "title": "PM-KISAN Official Exclusion Categories",
+    "source_url": "https://pmkisan.gov.in/",
+    "doc_reference": "PM-KISAN Exclusion Criteria",
+    "publication_date": "2019-02-01",
+    "effective_date": "2018-12-01",
+    "is_official": true,
+    "passage_text": "The following categories are excluded and not eligible under PM-KISAN: institutional landholders; income tax payers who paid income tax in the last assessment year; serving or retired government officers and employees (excluding Multi-Tasking Staff, Class IV, and Group D employees); pensioners drawing Rs. 10,000 or more per month (excluding MTS/Class IV/Group D); constitutional post holders; Ministers, MPs, MLAs, MLCs, Mayors, and District Panchayat Chairpersons; registered practicing doctors, engineers, lawyers, chartered accountants, and architects; and NRIs.",
+    "metadata_json": {
+      "verified_on": "2026-12-25",
+      "source_portal": "pmkisan.gov.in",
+      "key_amounts_inr": [10000]
+    }
+  },
+  {
+    "domain": "indian_public_welfare",
+    "scheme_name": "Ayushman Bharat PM-JAY",
+    "title": "AB PM-JAY Senior Citizens Aged 70+ Eligibility",
+    "source_url": "https://www.myscheme.gov.in/",
+    "doc_reference": "AB PM-JAY 70+ Expansion Guidelines",
+    "publication_date": "2024-10-29",
+    "effective_date": "2024-10-29",
+    "is_official": true,
+    "passage_text": "All senior citizens aged 70 years and above are eligible for Ayushman Bharat PM-JAY irrespective of income or socio-economic status, verified via date of birth on Aadhaar. There is no income limit for senior citizens aged 70 and above.",
+    "metadata_json": {
+      "verified_on": "2026-12-25",
+      "source_portal": "pmindia.gov.in / myscheme.gov.in",
+      "min_age": 70
+    }
+  },
+  {
+    "domain": "indian_public_welfare",
+    "scheme_name": "Ayushman Bharat PM-JAY",
+    "title": "AB PM-JAY Health Coverage Amount (Rs. 5 Lakh)",
+    "source_url": "https://www.myscheme.gov.in/",
+    "doc_reference": "AB PM-JAY Coverage Structure",
+    "publication_date": "2024-10-29",
+    "effective_date": "2024-10-29",
+    "is_official": true,
+    "passage_text": "Eligible senior citizens aged 70 and above in new families receive a shared family health cover of Rs. 5 lakh per year. Senior citizens aged 70 and above in families already covered under AB PM-JAY receive an additional dedicated top-up cover of up to Rs. 5 lakh per year for themselves.",
+    "metadata_json": {
+      "verified_on": "2026-12-25",
+      "source_portal": "pmindia.gov.in / myscheme.gov.in",
+      "key_amounts_inr": [500000]
+    }
+  },
+  {
+    "domain": "indian_public_welfare",
+    "scheme_name": "Ayushman Bharat PM-JAY",
+    "title": "AB PM-JAY Overlap with Public and Private Health Schemes",
+    "source_url": "https://www.myscheme.gov.in/",
+    "doc_reference": "AB PM-JAY Public Scheme Choice Rule",
+    "publication_date": "2024-10-29",
+    "effective_date": "2024-10-29",
+    "is_official": true,
+    "passage_text": "Senior citizens aged 70 and above who are beneficiaries of CGHS, ECHS, or Ayushman CAPF must choose between continuing their existing public scheme or switching to AB PM-JAY. Beneficiaries covered under private health insurance or Employees' State Insurance (ESI) remain eligible to avail benefits under AB PM-JAY. Aadhaar-based e-KYC is compulsory to issue the Ayushman Vaya Vandana Card.",
+    "metadata_json": {
+      "verified_on": "2026-12-25",
+      "source_portal": "pmindia.gov.in / myscheme.gov.in"
+    }
+  }
+]
