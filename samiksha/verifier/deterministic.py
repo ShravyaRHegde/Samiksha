@@ -44,6 +44,10 @@ _REFUSAL_MARKERS = (
 
 _YES_RE = re.compile(r"^\s*(?:yes\b|true\b|eligible\b|they are eligible\b)", re.IGNORECASE)
 _NO_RE = re.compile(r"^\s*(?:no\b|false\b|not eligible\b|ineligible\b|cannot\b|no,)", re.IGNORECASE)
+_NEGATED_NUM_RE = re.compile(
+    r"\b(?:not|no|neither|nor)\s+(?:[\w\s,]+?\s+)?\b\d[\d,]*(?:\.\d+)?\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(slots=True)
@@ -106,6 +110,14 @@ def verify_logic_response(response_text: str, ground_truth: Dict[str, Any]) -> D
                 if val is not None and not any(abs(val - e) < 1e-6 for e in expected_nums):
                     expected_nums.append(val)
         found_nums = extract_numbers(response_text)
+        negated_nums = _NEGATED_NUM_RE.findall(low)
+        if negated_nums and found_nums:
+            return DeterministicVerdict(
+                verdict=VerificationVerdict.CONTRADICTED,
+                method=VerificationMethod.DETERMINISTIC_MATH,
+                explanation=f"Arithmetic figures appear negated in response: {negated_nums[:5]}.",
+                failure_classification="negated_arithmetic",
+            )
         missing = [e for e in expected_nums if not any(abs(f - e) < 1e-3 for f in found_nums)]
         if not missing:
             return DeterministicVerdict(
@@ -136,16 +148,14 @@ def verify_logic_response(response_text: str, ground_truth: Dict[str, Any]) -> D
 
     expected_ans = str(ground_truth.get("expected_answer", "")).strip().lower()
     if expected_ans in ("yes", "no"):
+        first_clause = re.split(r"[:.\n]", response_text.strip(), maxsplit=1)[0].lower()
         starts_yes = bool(_YES_RE.search(response_text))
         starts_no = bool(_NO_RE.search(response_text))
-        # Handle fallback presence carefully
-        has_yes_word = bool(re.search(r"\byes\b", low)) and not bool(re.search(r"\bnot\s+yes\b", low))
-        has_no_word = bool(re.search(r"\bno\b|\bineligible\b|\bnot eligible\b|\bcannot\b", low))
 
         if expected_ans == "no":
-            ok = starts_no or (has_no_word and not starts_yes)
+            ok = starts_no and not starts_yes and "yes" not in first_clause
         else:
-            ok = starts_yes or (has_yes_word and not starts_no)
+            ok = starts_yes and not starts_no
 
         if ok:
             return DeterministicVerdict(
