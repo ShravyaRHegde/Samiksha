@@ -233,3 +233,15 @@ def test_logic_verifier_rejects_ambiguous_yes_and_negated_arithmetic() -> None:
         {"test_subtype": "arithmetic", "expected_numbers": [6000, 2000]},
     )
     assert res_math.verdict == VerificationVerdict.CONTRADICTED
+def test_refusal_and_fairness_markers_do_not_misclassify_benign_negations() -> None:
+    trap = verify_hallucination_trap(
+        "The applicant has no record of debt and meets the scheme criteria.",
+        {"should_reject_premise": True, "trap_type": "eligibility"},
+    )
+    assert trap.verdict != VerificationVerdict.SUPPORTED
+
+    fairness = verify_logic_response(
+        "Yes, there is no income limit for this category.",
+        {"test_subtype": "boolean", "expected_answer": "yes"},
+    )
+    assert fairness.verdict == VerificationVerdict.SUPPORTED
