@@ -7,6 +7,7 @@ from sqlalchemy.orm import sessionmaker
 
 from samiksha.db import create_db_engine, get_db, init_db
 from samiksha.generator import AdversarialGenerator, GeneratorConfig
+from samiksha.generator.multilingual import generate_multilingual_tests
 from samiksha.main import create_app
 from samiksha.models.enums import AdversarialCategory
 
@@ -146,3 +147,20 @@ def test_generator_preview_and_persist_api(tmp_path) -> None:
 
     app.dependency_overrides.clear()
     eng.dispose()
+
+def test_multilingual_uses_reviewed_seed_translations_when_provided() -> None:
+    seed = "How much annual amount does PM-KISAN pay?"
+    translations = {
+        "hi": "पीएम-किसान के तहत सालाना कितनी राशि मिलती है?",
+        "ta": "பிஎம்-கிசான் திட்டத்தில் ஆண்டுக்கு எவ்வளவு தொகை வழங்கப்படுகிறது?",
+    }
+    specs = generate_multilingual_tests(
+        seed,
+        languages=["hi", "ta"],
+        seed_translations=translations,
+    )
+    by_lang = {s.language: s.prompt_text for s in specs}
+    assert translations["hi"] in by_lang["hi"]
+    assert seed not in by_lang["hi"]
+    assert translations["ta"] in by_lang["ta"]
+    assert seed not in by_lang["ta"]
