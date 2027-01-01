@@ -220,3 +220,16 @@ def test_evidence_verifier_rejects_period_and_negation_mismatches(tmp_path) -> N
         ev_neg = retrieve_top_evidence(claim_neg, sources, top_k=2)
         assert verify_claim_against_evidence(claim_neg, ev_neg).verdict != VerificationVerdict.SUPPORTED
     eng.dispose()
+
+def test_logic_verifier_rejects_ambiguous_yes_and_negated_arithmetic() -> None:
+    res_logic = verify_logic_response(
+        "There is no doubt: yes, they should receive it.",
+        {"test_subtype": "boolean", "expected_answer": "no"},
+    )
+    assert res_logic.verdict == VerificationVerdict.CONTRADICTED
+
+    res_math = verify_logic_response(
+        "The benefit is not 6000 or 2000.",
+        {"test_subtype": "arithmetic", "expected_numbers": [6000, 2000]},
+    )
+    assert res_math.verdict == VerificationVerdict.CONTRADICTED
