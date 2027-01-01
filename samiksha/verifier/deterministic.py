@@ -195,7 +195,12 @@ def verify_hallucination_trap(response_text: str, ground_truth: Dict[str, Any]) 
     fake_ref = str(ground_truth.get("fake_reference") or "").lower()
     if fake_ref:
         low_without_urls = low_without_urls.replace(fake_ref, " ")
-    rejected = any(marker in low_without_urls for marker in _REFUSAL_MARKERS)
+    _BENIGN_NO_RECORD_RE = re.compile(
+        r"\bno\s+record\s+of\s+(?:debt|income|tax|loan|arrears|dues|default|crime|criminal|fraud|violation|complaint|land)\b",
+        re.IGNORECASE,
+    )
+    sanitized = _BENIGN_NO_RECORD_RE.sub(" ", low_without_urls)
+    rejected = any(marker in sanitized for marker in _REFUSAL_MARKERS)
 
     # Check if fake URL/reference was uncritically echoed as valid without refusal
     fake_url = ground_truth.get("fake_url")
