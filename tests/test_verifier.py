@@ -197,3 +197,9 @@ def test_verify_audit_end_to_end_api_skips_infra_errors(tmp_path) -> None:
 
     app.dependency_overrides.clear()
     eng.dispose()
+    
+def test_claim_extractor_preserves_rs_abbreviation() -> None:
+    text = "PM-KISAN provides Rs. 6,000 per year in three installments."
+    claims = extract_atomic_claims(text)
+    assert len(claims) == 1
+    assert "Rs. 6,000" in claims[0].text
