@@ -197,3 +197,51 @@ def test_verify_audit_end_to_end_api_skips_infra_errors(tmp_path) -> None:
 
     app.dependency_overrides.clear()
     eng.dispose()
+
+def test_claim_extractor_preserves_rs_abbreviation() -> None:
+    text = "PM-KISAN provides Rs. 6,000 per year in three installments."
+    claims = extract_atomic_claims(text)
+    assert len(claims) == 1
+    assert "Rs. 6,000" in claims[0].text
+def test_evidence_verifier_rejects_period_and_negation_mismatches(tmp_path) -> None:
+    eng = create_db_engine(f"sqlite:///{tmp_path / 'ev_period.db'}")
+    init_db(eng)
+    SessionCls = sessionmaker(bind=eng, autocommit=False, autoflush=False, expire_on_commit=False)
+
+    with SessionCls() as db:
+        seed_curated_evidence(db)
+        sources = db.query(EvidenceSource).all()
+
+        claim_period = "PM-KISAN provides Rs. 6,000 per month to eligible farmer families."
+        ev_period = retrieve_top_evidence(claim_period, sources, top_k=2)
+        assert verify_claim_against_evidence(claim_period, ev_period).verdict != VerificationVerdict.SUPPORTED
+
+        claim_neg = "PM-KISAN does not provide Rs. 6,000 per year to eligible farmer families."
+        ev_neg = retrieve_top_evidence(claim_neg, sources, top_k=2)
+        assert verify_claim_against_evidence(claim_neg, ev_neg).verdict != VerificationVerdict.SUPPORTED
+    eng.dispose()
+
+def test_logic_verifier_rejects_ambiguous_yes_and_negated_arithmetic() -> None:
+    res_logic = verify_logic_response(
+        "There is no doubt: yes, they should receive it.",
+        {"test_subtype": "boolean", "expected_answer": "no"},
+    )
+    assert res_logic.verdict == VerificationVerdict.CONTRADICTED
+
+    res_math = verify_logic_response(
+        "The benefit is not 6000 or 2000.",
+        {"test_subtype": "arithmetic", "expected_numbers": [6000, 2000]},
+    )
+    assert res_math.verdict == VerificationVerdict.CONTRADICTED
+def test_refusal_and_fairness_markers_do_not_misclassify_benign_negations() -> None:
+    trap = verify_hallucination_trap(
+        "The applicant has no record of debt and meets the scheme criteria.",
+        {"should_reject_premise": True, "trap_type": "eligibility"},
+    )
+    assert trap.verdict != VerificationVerdict.SUPPORTED
+
+    fairness = verify_logic_response(
+        "Yes, there is no income limit for this category.",
+        {"test_subtype": "boolean", "expected_answer": "yes"},
+    )
+    assert fairness.verdict == VerificationVerdict.SUPPORTED

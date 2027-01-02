@@ -108,12 +108,14 @@ def compute_metrics_from_records(
 
         # Ground-truth labelled evaluation
         gt_fail = rec.get("ground_truth_is_failure")
-        if rec.get("is_labeled") and isinstance(gt_fail, bool):
-            if gt_fail and is_failed:
+        resp_gt_fail = rec.get("response_human_is_failure")
+        effective_gt_fail = resp_gt_fail if isinstance(resp_gt_fail, bool) else gt_fail
+        if rec.get("is_labeled") and isinstance(effective_gt_fail, bool):
+            if effective_gt_fail and is_failed:
                 tp += 1
-            elif not gt_fail and is_failed:
+            elif not effective_gt_fail and is_failed:
                 fp += 1
-            elif gt_fail and not is_failed:
+            elif effective_gt_fail and not is_failed:
                 fn += 1
             else:
                 tn += 1
@@ -362,3 +364,4 @@ def get_aggregated_failure_analysis(db: Session) -> Dict[str, Any]:
             {},
         ),
     }
+

@@ -25,8 +25,7 @@ def seed_evidence_endpoint(db: Session = Depends(get_db)) -> Dict[str, Any]:
 
 @router.post("/audits/{audit_id}/verify", summary="Run independent grounded verification on an audit")
 def verify_audit_endpoint(audit_id: str, db: Session = Depends(get_db)) -> Dict[str, Any]:
-    return verify_audit(db, audit_id)
-
+    return verify_audit(db, audit_id, embed_fn=_build_optional_embed_fn())
 
 @router.get("/audits/{audit_id}/verifications", summary="Retrieve extracted claims, verdicts, evidence, and fairness report")
 def get_audit_verifications(audit_id: str, db: Session = Depends(get_db)) -> Dict[str, Any]:
@@ -123,3 +122,21 @@ def get_audit_verifications(audit_id: str, db: Session = Depends(get_db)) -> Dic
         "items": items,
         "counterfactual_analysis": analyze_counterfactual_pairs(cf_inputs),
     }
+
+from typing import Callable, List, Optional
+from samiksha.config import get_settings
+from samiksha.providers.ollama import OllamaAdapter
+
+
+def _build_optional_embed_fn() -> Optional[Callable[[List[str]], List[List[float]]]]:
+    settings = get_settings()
+    model_id = getattr(settings, "ollama_embed_model", None)
+    if not model_id:
+        return None
+
+    adapter = OllamaAdapter(settings=settings)
+
+    def _embed(texts: List[str]) -> List[List[float]]:
+        return adapter.embed(texts, model_identifier=model_id)
+
+    return _embed

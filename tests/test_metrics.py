@@ -171,3 +171,22 @@ def test_metrics_api_compute_persist_and_overview_integration(tmp_path) -> None:
 
     app.dependency_overrides.clear()
     eng.dispose()
+
+def test_response_level_human_label_overrides_test_ground_truth() -> None:
+    records = [
+        {
+            "test_id": "t1",
+            "category": "hallucination",
+            "language": "en",
+            "execution_status": "success",
+            "claim_verdicts": ["contradicted"],
+            "failure_classifications": ["hallucinated_amount"],
+            "is_labeled": True,
+            "ground_truth_is_failure": False,
+            "response_human_is_failure": True,
+        }
+    ]
+    metrics, _ = compute_metrics_from_records(records, [])
+    by_name = {m.name: m for m in metrics}
+    assert by_name["verifier_catch_rate"].breakdown["tp"] == 1
+    assert by_name["verifier_catch_rate"].breakdown["fp"] == 0
