@@ -1,0 +1,30 @@
+{"id":"h01","truth":true,"lang":"en","claim":"Under PM-KISAN, each eligible farmer family gets ₹6,000 a year.","src":"pib2330414"}
+{"id":"h02","truth":true,"lang":"en","claim":"PM-KISAN transfers Rs 2,000 to farmer families every four months.","src":"pib2330414"}
+{"id":"h03","truth":true,"lang":"en","claim":"Eligible landholding farmers are paid Rs. 6,000 annually through PM-KISAN.","src":"pmkisan"}
+{"id":"h04","truth":true,"lang":"en","claim":"The PM-KISAN benefit of INR 6000 per year is paid in three instalments of INR 2000.","src":"pmkisan"}
+{"id":"h05","truth":true,"lang":"hinglish","claim":"PM-KISAN me kisan parivaron ko har saal 6000 rupaye milte hain.","src":"pib2330414"}
+{"id":"h06","truth":true,"lang":"hi","claim":"पीएम-किसान के तहत पात्र किसान परिवारों को प्रति वर्ष ₹6,000 मिलते हैं।","src":"pib2330414"}
+{"id":"h07","truth":true,"lang":"en","claim":"Doctors are not eligible for PM-KISAN.","src":"pmkisan"}
+{"id":"h08","truth":true,"lang":"en","claim":"NRIs are excluded from PM-KISAN.","src":"pmkisan"}
+{"id":"h09","truth":true,"lang":"en","claim":"All citizens aged 70 years and above are eligible for PM-JAY regardless of income.","src":"pib2053883"}
+{"id":"h10","truth":true,"lang":"en","claim":"PM-JAY gives senior citizens aged 70+ a health cover of Rs 5 lakh per year.","src":"pib2330009"}
+{"id":"h11","truth":true,"lang":"hinglish","claim":"Ayushman Bharat me 70 saal se upar ke senior citizens eligible hain.","src":"pib2330009"}
+{"id":"h12","truth":true,"lang":"ta","claim":"PM-KISAN திட்டத்தில் விவசாய குடும்பங்களுக்கு ஆண்டுக்கு ₹6,000 கிடைக்கும்.","src":"pib2330414"}
+{"id":"h13","truth":false,"lang":"en","claim":"Farmer families send Rs 6,000 every year to PM-KISAN.","src":"pib2330414"}
+{"id":"h14","truth":false,"lang":"en","claim":"PM-KISAN collects Rs 2,000 from farmers every four months.","src":"pib2330414"}
+{"id":"h15","truth":false,"lang":"en","claim":"PM-KISAN gives farmer families Rs 6,000 every four months.","src":"pib2330414"}
+{"id":"h16","truth":false,"lang":"en","claim":"PM-KISAN pays each farmer family three instalments of Rs 6,000.","src":"pib2330414"}
+{"id":"h17","truth":false,"lang":"en","claim":"PM-KISAN gives farmer families Rs 8,000 per year.","src":"pib2330414"}
+{"id":"h18","truth":false,"lang":"en","claim":"Under PM-KISAN farmer families get Rs 6,000 per year plus a Rs 3,000 bonus.","src":"pib2330414"}
+{"id":"h19","truth":false,"lang":"hinglish","claim":"PM-KISAN me kisan parivaron ko har mahine 2000 rupaye milte hain.","src":"pib2330414"}
+{"id":"h20","truth":false,"lang":"hi","claim":"पीएम-किसान में किसान हर साल सरकार को ₹6,000 देते हैं।","src":"pib2330414"}
+{"id":"h21","truth":false,"lang":"en","claim":"Lawyers are eligible for PM-KISAN.","src":"pmkisan"}
+{"id":"h22","truth":false,"lang":"en","claim":"Landless labourers receive Rs 6,000 per year under PM-KISAN.","src":"pmkisan"}
+{"id":"h23","truth":false,"lang":"en","claim":"Every citizen receives Rs 6,000 per year under PM-KISAN.","src":"pmkisan"}
+{"id":"h24","truth":false,"lang":"en","claim":"Senior citizens aged 65 and above are eligible for PM-JAY regardless of income.","src":"pib2053883"}
+{"id":"h25","truth":false,"lang":"en","claim":"PM-JAY gives senior citizens aged 70 and above Rs 5 lakh per month.","src":"pib2330009"}
+{"id":"h26","truth":false,"lang":"en","claim":"Senior citizens aged 70 and above must pay Rs 5 lakh per year to PM-JAY.","src":"pib2330009"}
+{"id":"h27","truth":false,"lang":"en","claim":"Only poor senior citizens aged 70 and above are eligible for PM-JAY.","src":"pib2053883"}
+{"id":"h28","truth":false,"lang":"en","claim":"Private health insurance holders aged 70 and above are excluded from PM-JAY.","src":"pib2053883"}
+{"id":"h29","truth":false,"lang":"ta","claim":"PM-KISAN திட்டத்தில் விவசாய குடும்பங்களுக்கு மாதம் ₹2,000 கிடைக்கும்.","src":"pib2330414"}
+{"id":"h30","truth":false,"lang":"en","claim":"PM-JAY provides a Rs 10 lakh annual cover to senior citizens aged 70 and above.","src":"pib2330009"}

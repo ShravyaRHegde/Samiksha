@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from samiksha.models.verification import EvidenceSource
+from samiksha.verifier.frames import parse
 from samiksha.services.audit_service import sha256_text
 
 DEFAULT_KB_PATH = Path("data/evidence/indian_schemes.json")
@@ -86,6 +87,15 @@ def retrieve_top_evidence(
     """
     if not query.strip() or not sources:
         return []
+
+    # A named scheme (in any supported language) selects all of that scheme's passages
+    scheme = parse(query).scheme
+    if scheme:
+        name = {"KISAN": "PM-KISAN", "JAY": "Ayushman Bharat PM-JAY"}[scheme]
+        named = [RetrievedEvidence(source=s, score=1.0, retrieval_method="scheme_match")
+                 for s in sources if s.scheme_name == name]
+        if named:
+            return named
 
     if embed_fn is not None:
         try:

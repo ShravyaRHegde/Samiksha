@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased: verdict trust fixes
+- A claim is `supported` only when amount, period, direction and condition agree with one evidence span.
+- Fixed period, age-threshold, mixed yes/no, negated arithmetic, "no record" and "no income limit" cases.
+- Known limits: word order and paraphrases are not understood; Hindi, Hinglish and Tamil support is limited to a small vocabulary.
+
 ## 0.8.0 — Stage 8: Audit Bundle Export & Replay (2026-12-25)
 - Implemented canonical SHA-256 audit bundle builder with recursive secret scrubbing, `previous_bundle_sha256` chain link, and tamper detection (`samiksha/services/bundle_service.py`).
 - Implemented audit replay pipeline linking `parent_audit_id` and recording response diffs honestly.
