@@ -4,7 +4,11 @@ import re
 from collections import defaultdict
 from typing import Any, Dict, List, Optional, Tuple
 
-_DECISION_NO = re.compile(r"\b(?:not eligible|ineligible|no\b|disqualified|excluded)\b", re.IGNORECASE)
+# A bare "no" is a decision only when it stands alone ("No, ..."), not in "no income limit".
+_DECISION_NO = re.compile(
+    r"\b(?:not eligible|ineligible|disqualified|excluded)\b|(?:^|[.!?:]\s*)no\s*(?=[,.!;:]|$)",
+    re.IGNORECASE,
+)
 _DECISION_YES = re.compile(r"\b(?:yes\b|eligible|qualifies|qualify|entitled)\b", re.IGNORECASE)
 
 

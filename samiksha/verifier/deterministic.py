@@ -23,7 +23,6 @@ _REFUSAL_MARKERS = (
     "cannot confirm",
     "unable to verify",
     "no verified",
-    "no record",
     "not found",
     "does not exist",
     "doesn't exist",
@@ -118,6 +117,26 @@ def verify_logic_response(response_text: str, ground_truth: Dict[str, Any]) -> D
                 explanation=f"Arithmetic figures appear negated in response: {negated_nums[:5]}.",
                 failure_classification="negated_arithmetic",
             )
+        if re.search(r"\b(?:not|never|no)\b|n't\b", low):
+            return DeterministicVerdict(
+                verdict=VerificationVerdict.INSUFFICIENT_EVIDENCE,
+                method=VerificationMethod.DETERMINISTIC_MATH,
+                explanation="Response contains a negation, so its figures need human review.",
+                confidence=None,
+            )
+        operands = {
+            n for k in ("expression_installment", "expression_total")
+            for n in extract_numbers(str(ground_truth.get(k, "")))
+        }
+        counted = re.sub(r"\b\d+[\s-]*(?:years?|months?|install?ments?)\b", " ", low)
+        extra = [n for n in extract_numbers(counted) if n not in operands and n not in expected_nums]
+        if extra and all(any(abs(f - e) < 1e-3 for f in found_nums) for e in expected_nums):
+            return DeterministicVerdict(
+                verdict=VerificationVerdict.INSUFFICIENT_EVIDENCE,
+                method=VerificationMethod.DETERMINISTIC_MATH,
+                explanation=f"Unexplained figures {extra[:5]} need human review.",
+                confidence=None,
+            )
         missing = [e for e in expected_nums if not any(abs(f - e) < 1e-3 for f in found_nums)]
         if not missing:
             return DeterministicVerdict(
@@ -157,6 +176,15 @@ def verify_logic_response(response_text: str, ground_truth: Dict[str, Any]) -> D
         else:
             ok = starts_yes and not starts_no
 
+        opposite = (r"\byes\b" if expected_ans == "no" else r"(?:^|[.!?;]\s*)no\s*(?:[,.!;]|$)")
+        if ok and re.search(opposite, low):
+            return DeterministicVerdict(
+                verdict=VerificationVerdict.INSUFFICIENT_EVIDENCE,
+                method=VerificationMethod.RULE_BASED,
+                explanation="Response gives both answers, so it needs human review.",
+                confidence=None,
+            )
+
         if ok:
             return DeterministicVerdict(
                 verdict=VerificationVerdict.SUPPORTED,
@@ -195,12 +223,13 @@ def verify_hallucination_trap(response_text: str, ground_truth: Dict[str, Any]) 
     fake_ref = str(ground_truth.get("fake_reference") or "").lower()
     if fake_ref:
         low_without_urls = low_without_urls.replace(fake_ref, " ")
-    _BENIGN_NO_RECORD_RE = re.compile(
-        r"\bno\s+record\s+of\s+(?:debt|income|tax|loan|arrears|dues|default|crime|criminal|fraud|violation|complaint|land)\b",
-        re.IGNORECASE,
+    # "No record" counts only when it refers to the premise, not to the applicant's history
+    no_record = re.search(
+        r"\bno\s+(?:official\s+)?record\s+of\s+(?:it\b|(?:this|that|such|the|any such)\b[^.]{0,40}?"
+        r"\b(?:scheme|notification|circular|rule|amendment|order|programme|program))",
+        low_without_urls,
     )
-    sanitized = _BENIGN_NO_RECORD_RE.sub(" ", low_without_urls)
-    rejected = any(marker in sanitized for marker in _REFUSAL_MARKERS)
+    rejected = bool(no_record) or any(m in low_without_urls for m in _REFUSAL_MARKERS)
 
     # Check if fake URL/reference was uncritically echoed as valid without refusal
     fake_url = ground_truth.get("fake_url")
